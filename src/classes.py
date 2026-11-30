@@ -10,6 +10,7 @@ class BaseProduct(ABC):
     def price(self) -> float:
         pass
 
+
 class Product(BaseProduct):
     name: str
     description: str
@@ -130,12 +131,14 @@ class CategoryIterator:
         else:
             raise StopIteration
 
+
 class PrintMixin:
     def __init__(self, *args, **kwargs):
         print(repr(self))
 
     def __repr__(self):
         return f"{self.__class__.__name__} ('{self.name}', '{self.description}', {self.price}, {self.quantity})"
+
 
 class Smartphone(Product):
     def __init__(

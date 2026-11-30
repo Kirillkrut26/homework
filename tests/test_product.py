@@ -42,13 +42,13 @@ def test_Product(iphone, samsung_product):
     with pytest.raises(TypeError):
         assert iphone + "3313"
 
+
 def test_zero_quantity():
     with pytest.raises(ValueError):
         Product("test", "descriptions", 1000, 0)
 
     with pytest.raises(ValueError):
         Product("test", "descriptions", 1000, -100)
-
 
 
 def test_base_product():
@@ -60,5 +60,3 @@ def test_print_mixing(capsys):
     Product("Тест", "Описание", 100.0, 5)
     captured = capsys.readouterr()
     assert captured.out.strip() == "Product('Тест', 'Описание', 100.0, 5)"
-
-
