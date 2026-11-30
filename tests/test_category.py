@@ -55,3 +55,9 @@ def test_Category(smartphones_category, samsung_product):
     assert samsung_product.price == 100000.0
 
     assert str(smartphones_category) == "Смартфоны, количество продуктов: 8 шт."
+
+
+def test_middle_price(smartphones_category):
+    assert smartphones_category.middle_price() == 100000.0
+    empty = Category("empty", "descriptions", [])
+    assert empty.middle_price() == 0

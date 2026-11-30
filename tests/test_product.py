@@ -43,6 +43,14 @@ def test_Product(iphone, samsung_product):
         assert iphone + "3313"
 
 
+def test_zero_quantity():
+    with pytest.raises(ValueError):
+        Product("test", "descriptions", 1000, 0)
+
+    with pytest.raises(ValueError):
+        Product("test", "descriptions", 1000, -100)
+
+
 def test_base_product():
     with pytest.raises(TypeError):
         BaseProduct()

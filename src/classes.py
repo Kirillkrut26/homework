@@ -23,7 +23,10 @@ class Product(BaseProduct):
         self.name = name
         self.description = description
         self.__price = price
-        self.quantity = quantity
+        if quantity <= 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
+        else:
+            self.quantity = quantity
         super().__init__()
 
     @classmethod
@@ -100,6 +103,15 @@ class Category:
             f"{self.name}, количество продуктов: " f"{self.summ_product_category()} шт."
         )
 
+    def middle_price(self):
+        try:
+            price_full_category = [i.price for i in self.__products]
+            middle_price = sum(price_full_category) / len(price_full_category)
+        except ZeroDivisionError:
+            return 0
+        else:
+            return middle_price
+
 
 class CategoryIterator:
 
@@ -128,7 +140,7 @@ class PrintMixin:
         return f"{self.__class__.__name__} ('{self.name}', '{self.description}', {self.price}, {self.quantity})"
 
 
-class Smartphone(Product, PrintMixin):
+class Smartphone(Product):
     def __init__(
         self,
         name: str,
@@ -147,7 +159,7 @@ class Smartphone(Product, PrintMixin):
         self.color = color
 
 
-class LawnGrass(Product, PrintMixin):
+class LawnGrass(Product):
     def __init__(
         self,
         name: str,
