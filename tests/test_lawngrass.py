@@ -1,6 +1,7 @@
 import pytest
 
-from classes import LawnGrass
+from src.classes import LawnGrass
+
 
 
 @pytest.fixture
