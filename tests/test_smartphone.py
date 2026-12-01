@@ -1,6 +1,6 @@
 import pytest
 
-from classes import Smartphone
+from src.classes import Smartphone
 
 
 @pytest.fixture

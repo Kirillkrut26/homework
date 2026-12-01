@@ -1,6 +1,14 @@
 from abc import ABC, abstractmethod
 
 
+class PrintMixin:
+    def __init__(self, *args, **kwargs):
+        print(repr(self))
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}('{self.name}', '{self.description}', {self.price}, {self.quantity})"
+
+
 class BaseProduct(ABC):
     @abstractmethod
     def __init__(self):
@@ -11,7 +19,7 @@ class BaseProduct(ABC):
         pass
 
 
-class Product(BaseProduct):
+class Product(PrintMixin, BaseProduct):
     name: str
     description: str
     price: float
@@ -130,15 +138,6 @@ class CategoryIterator:
             return product
         else:
             raise StopIteration
-
-
-class PrintMixin:
-    def __init__(self, *args, **kwargs):
-        print(repr(self))
-
-    def __repr__(self):
-        return f"{self.__class__.__name__} ('{self.name}', '{self.description}', {self.price}, {self.quantity})"
-
 
 class Smartphone(Product):
     def __init__(
